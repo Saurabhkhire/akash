@@ -1,0 +1,5 @@
+[project]
+name = "threat-detection"
+version = "1.0.0"
+description = "AI-powered threat detection with AkashML"
+requires-python = ">=3.11,<3.14"

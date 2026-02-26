@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.env
+*.db
+node_modules
+dashboard/node_modules
+dashboard/dist
+.cursor
+*.md
+!README.md

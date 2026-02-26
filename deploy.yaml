@@ -1,0 +1,46 @@
+# Akash SDL - Threat Detection System
+# Deploy via Akash Console: https://console.akash.network
+# Set env vars (AKASHML_API_KEY, etc.) in Console before deploy
+version: "2.0"
+
+services:
+  threat-api:
+    image: YOUR_DOCKERHUB_USER/threat-detection:1.0
+    env:
+      # Set these in Console or edit before deploy
+      - AKASHML_API_KEY
+      - RESEND_API_KEY
+      - TWILIO_ACCOUNT_SID
+      - TWILIO_AUTH_TOKEN
+      - EMERGENCY_SERVICE_WEBHOOK
+    expose:
+      - port: 8000
+        as: 80
+        to:
+          - global: true
+
+profiles:
+  compute:
+    threat-api:
+      resources:
+        cpu:
+          units: 0.5
+        memory:
+          size: 512Mi
+        storage:
+          size: 512Mi
+  placement:
+    akash:
+      signedBy:
+        anyOf:
+          - "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnlnxqm"
+      pricing:
+        threat-api:
+          denom: uakt
+          amount: 1000
+
+deployment:
+  threat-api:
+    profile: threat-api
+    with:
+      placement: akash

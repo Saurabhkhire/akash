@@ -1,0 +1,106 @@
+.app { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+header { text-align: center; margin-bottom: 2rem; }
+.logo { width: 48px; height: 48px; color: var(--accent); margin-bottom: 0.5rem; }
+header h1 { font-size: 1.75rem; font-weight: 700; }
+header p { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+.stats { display: flex; gap: 1rem; margin-bottom: 2rem; }
+.stat { background: var(--surface); padding: 1rem 1.5rem; border-radius: 8px; border: 1px solid var(--border); text-align: center; flex: 1; }
+.stat .n { display: block; font-size: 1.5rem; font-weight: 600; color: var(--accent); }
+.stat span:last-child { font-size: 0.85rem; color: var(--muted); }
+.stat.warn .n { color: var(--warning); }
+.stat.danger .n { color: var(--danger); }
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1.1fr;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pane-right {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.pane-right.collapsed .report {
+  display: none;
+}
+
+.pane-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.report, .danger-zones, .cases, .tickets {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.report h2, .danger-zones h2, .cases h2, .tickets h2 {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 1.1rem; margin-bottom: 1rem;
+}
+
+form .row { margin-bottom: 1rem; }
+form label { display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted); }
+form input, form select {
+  width: 100%; padding: 0.5rem 0.75rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); font-family: inherit;
+}
+form .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+form .check { display: flex; gap: 1.5rem; flex-direction: row; }
+form .check label { display: flex; align-items: center; gap: 0.5rem; }
+form button {
+  margin-top: 1rem; padding: 0.6rem 1.2rem;
+  background: var(--accent); color: white; border: none; border-radius: 6px;
+  font-weight: 600; cursor: pointer;
+}
+form button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.danger-zones ul { list-style: none; }
+.danger-zones li { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.danger-zones li:last-child { border-bottom: none; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.muted.small { font-size: 0.8rem; }
+
+.cases .header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.cases .header h2 { margin-bottom: 0; }
+.cases select { padding: 0.4rem 0.6rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
+.cases .icon { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.4rem; border-radius: 6px; cursor: pointer; }
+
+.table-wrap { overflow-x: auto; }
+.table-wrap.small table { font-size: 0.8rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 0.6rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; }
+.badge { padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+.badge.low { background: rgba(34,197,94,0.2); color: var(--success); }
+.badge.medium { background: rgba(245,158,11,0.2); color: var(--warning); }
+.badge.high { background: rgba(239,68,68,0.2); color: var(--danger); }
+.status { font-size: 0.8rem; color: var(--muted); }
+
+footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+  .pane-right {
+    position: static;
+  }
+}
